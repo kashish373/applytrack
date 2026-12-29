@@ -1,0 +1,1 @@
+"""Track internship applications."""

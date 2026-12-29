@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApplyTrack</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1c2430; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  [hidden] { display: none !important; }
+  form, .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  input, select, button { font: inherit; padding: .45rem .7rem; }
+  #stats { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #d5dbe3; }
+  #message { color: #a32020; min-height: 1.5rem; }
+</style>
+</head>
+<body>
+<header><h1>ApplyTrack</h1><button id="logout" hidden>Log out</button></header>
+<p id="message" role="status"></p>
+<form id="login" hidden>
+  <input name="email" type="email" placeholder="Email" required aria-label="Email" autocomplete="username">
+  <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required aria-label="Password" autocomplete="current-password">
+  <button value="login">Log in</button><button value="register">Create account</button>
+</form>
+<main id="main" hidden>
+  <div id="stats"></div>
+  <form id="add">
+    <input name="company" placeholder="Company" maxlength="100" required aria-label="Company">
+    <input name="role" placeholder="Role" maxlength="100" required aria-label="Role">
+    <input name="link" type="url" placeholder="https://..." aria-label="Link">
+    <input name="deadline" type="date" aria-label="Deadline">
+    <button>Add</button>
+  </form>
+  <div class="filters">
+    <input id="q" placeholder="Search" aria-label="Search">
+    <select id="filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <a href="/api/export.csv">Export CSV</a>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Company</th><th>Role</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
